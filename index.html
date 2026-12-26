@@ -1,0 +1,55 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo محدود — ملخص وتنبيه الطلبات v3.1</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;background:#faf7f2;color:#222}h1{font-size:20px}
+.note{background:#fff3cd;border:1px solid #e6c65c;padding:10px;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px}.card b{font-size:26px;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid #ddd;padding:8px;text-align:right}
+.late{background:#fde2e2}.warn{background:#fff0d6}.ok{background:#e4f5e4}.closed{background:#eee;color:#666}
+button{padding:8px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer;margin:4px}
+select{font:inherit}</style></head><body>
+<h1>Demo محدود: ملخص وتنبيه الطلبات</h1>
+<p class="note">بيانات وهمية بالكامل للتجربة. هذا Demo صغير (8 طلبات وأعمدة مختصرة) لا يكشف المنتج الكامل:
+لا دليل ولا نصوص جاهزة ولا 201 صف ولا فحص بيانات كامل. الإدخال والتحديث يدوي، والتنبيه بصري داخل الصفحة فقط.
+جرّب: غيّر حالة طلب وشاهد الملخص والتنبيه يتحدثان.</p>
+<div class="cards" id="cards"></div>
+<button onclick="filter='all';render()">الكل</button>
+<button onclick="filter='late';render()">المتأخرة فقط</button>
+<button onclick="filter='unpaid';render()">غير المدفوعة فقط</button>
+<table><thead><tr><th>رقم</th><th>عمر الطلب</th><th>المنتج (وهمي)</th><th>المبلغ</th>
+<th>حالة الطلب</th><th>حالة الدفع</th><th>تنبيه المتابعة</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+let filter='all';
+const orders=[
+{id:'DEMO-01',age:0,product:'بوكس وهمي أ',amount:18,status:'جديد',pay:'غير مدفوع'},
+{id:'DEMO-02',age:1,product:'بوكس وهمي ب',amount:24,status:'قيد التجهيز',pay:'مدفوع جزئيًا'},
+{id:'DEMO-03',age:2,product:'طلب وهمي ج',amount:15,status:'قيد التجهيز',pay:'غير مدفوع'},
+{id:'DEMO-04',age:4,product:'طلب وهمي د',amount:30,status:'تم الشحن',pay:'مدفوع'},
+{id:'DEMO-05',age:6,product:'طلب وهمي هـ',amount:12,status:'جديد',pay:'غير مدفوع'},
+{id:'DEMO-06',age:3,product:'طلب وهمي و',amount:20,status:'تم التوصيل',pay:'مدفوع'},
+{id:'DEMO-07',age:5,product:'طلب وهمي ز',amount:16,status:'ملغي',pay:'مسترد'},
+{id:'DEMO-08',age:0,product:'طلب وهمي ح',amount:22,status:'جديد',pay:'مدفوع'}];
+const statuses=['جديد','قيد التجهيز','تم الشحن','تم التوصيل','ملغي'];
+function alertOf(o){if(o.status==='تم التوصيل'||o.status==='ملغي')return['مغلق','closed'];
+ if(o.age>=3)return['متأخر: 3 أيام فأكثر','late'];
+ if(o.age===2)return['انتبه: يومان','warn'];return['ضمن المهلة','ok'];}
+function render(){
+ const open=orders.filter(o=>!['تم التوصيل','ملغي'].includes(o.status));
+ const late=open.filter(o=>o.age>=3), unpaid=open.filter(o=>o.pay==='غير مدفوع');
+ const total=orders.filter(o=>o.status!=='ملغي').reduce((s,o)=>s+o.amount,0);
+ document.getElementById('cards').innerHTML=
+ [['إجمالي الطلبات',orders.length],['معلقة',open.length],['متأخرة',late.length],
+  ['غير مدفوعة (معلقة)',unpaid.length],['مبالغ غير الملغية',total]]
+  .map(x=>`<div class="card">${x[0]}<b>${x[1]}</b></div>`).join('');
+ let list=orders;
+ if(filter==='late')list=late; if(filter==='unpaid')list=unpaid;
+ document.getElementById('rows').innerHTML=list.map(o=>{const a=alertOf(o);const i=orders.indexOf(o);
+  return `<tr class="${a[1]}"><td>${o.id}</td><td>${o.age} يوم</td><td>${o.product}</td><td>${o.amount}</td>
+  <td><select onchange="orders[${i}].status=this.value;render()">${
+   statuses.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+  <td>${o.pay}</td><td>${a[0]}</td></tr>`;}).join('')||'<tr><td colspan="7">لا طلبات في هذا الفلتر</td></tr>';
+}
+render();
+</script></body></html>
