@@ -9,8 +9,13 @@
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid #ddd;padding:8px;text-align:right}
 .late{background:#fde2e2}.warn{background:#fff0d6}.ok{background:#e4f5e4}.closed{background:#eee;color:#666}
 button{padding:8px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer;margin:4px}
-select{font:inherit}</style></head><body>
+select{font:inherit}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cta a{flex:1;min-width:180px;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
+.buy{background:#111;color:#fff}.back{background:#fff;color:#111;border:2px solid #111}
+.sticky{position:sticky;bottom:10px;background:#faf7f2;padding:6px 0}</style></head><body>
 <h1>Demo محدود: ملخص وتنبيه الطلبات</h1>
+<div class="cta"><a class="buy" href="https://autostaff.gumroad.com/l/vswoit">اشترِ النسخة الكاملة — $10</a><a class="back" href="https://ralabdli676-design.github.io/autostaff-landing/">رجوع لصفحة المنتج</a></div>
 <p class="note">بيانات وهمية بالكامل للتجربة. هذا Demo صغير (8 طلبات وأعمدة مختصرة) لا يكشف المنتج الكامل:
 لا دليل ولا نصوص جاهزة ولا 201 صف ولا فحص بيانات كامل. الإدخال والتحديث يدوي، والتنبيه بصري داخل الصفحة فقط.
 جرّب: غيّر حالة طلب وشاهد الملخص والتنبيه يتحدثان.</p>
@@ -52,4 +57,7 @@ function render(){
   <td>${o.pay}</td><td>${a[0]}</td></tr>`;}).join('')||'<tr><td colspan="7">لا طلبات في هذا الفلتر</td></tr>';
 }
 render();
-</script></body></html>
+</script>
+<div class="cta sticky"><a class="buy" href="https://autostaff.gumroad.com/l/vswoit">عجبك؟ اشترِ النسخة الكاملة — $10</a><a class="back" href="https://ralabdli676-design.github.io/autostaff-landing/">رجوع لصفحة المنتج</a></div>
+<p style="text-align:center;color:#666;font-size:13px">النسخة الكاملة: ملف عربي يدوي + دليل + 5 نصوص، تسليم ZIP فوري من Gumroad. بلا ربط واتساب تلقائي.</p>
+</body></html>
